@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync - Learn With Fun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend+Deca:wght@100..900&family=Poppins&display=swap"
+        rel="stylesheet">
+    <!-- <link rel="stylesheet" href="style.css"> -->
+     <script>
+        // alert("Click OK if you agree with the terms and conditions")
+     </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* overflow-x: hidden; */
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            /* justify-self: center; */
+            align-items: center;
+        }
+
+        nav {
+            width: 100vw;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 10px;
+            padding: 5px;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+        }
+
+        .logo p {
+            align-self: center;
+            margin: 5px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .logo img {
+            height: 32px;
+            margin: 5px;
+        }
+
+        .bookmarks ul {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bold;
+            color: rgb(120, 120, 120);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .bookmarks ul li {
+            transition-property: all;
+            transition-duration: 200ms;
+            transition-timing-function: ease-out;
+        }
+
+        .bookmarks ul li:hover {
+            color: rgb(36, 36, 255);
+        }
+
+        .contactus {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgb(65, 65, 250);
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            color: white;
+            transition-property: all;
+            transition-duration: 200ms;
+            transition-timing-function: ease-in;
+        }
+
+        .contactus:hover {
+            box-shadow: rgba(99, 99, 99, 0.315) 0px 2px 8px 0px;
+            background-color: rgb(29, 29, 243);
+            /* background-color: rgb(65, 65, 250); */
+            transform: scale(1.1);
+        }
+
+        .openlogo {
+            display: none;
+        }
+
+        @keyframes zoomIn {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            100% {
+
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        @keyframes SlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        main .content {
+            width: 100vw;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin: 10px;
+            padding: 5px;
+        }
+
+        .textContent {
+            /* width: 100vw; */
+            /* text-align: center; */
+            animation: SlideIn 0.8s ease-out;
+            margin: 5px;
+            padding: 5px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .text1 {
+            font-size: 1.1rem;
+            font-weight: 650;
+            color: rgb(65, 65, 250);
+            margin: 0px 0px 15px 10px;
+        }
+
+        .text2 {
+            font-size: 2.1em;
+            width: 35vw;
+            margin: 0px 0px 40px 5px;
+        }
+
+        .text3 {
+            font-size: 1.1rem;
+            width: 30vw;
+            margin: 0px 0px 40px 5px;
+        }
+
+        .buttons {
+            display: flex;
+            align-items: center;
+            width: 15vw;
+            justify-content: space-around;
+            font-weight: 700;
+            color: white;
+            gap: 1.2em;
+        }
+
+        .button1 {
+            /* width: 105px; */
+            background-color: rgb(65, 65, 250);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            transition-property: all;
+            transition-duration: 200ms;
+            transition-timing-function: ease-in;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button2 {
+            background-color: rgb(66, 66, 66);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            transition-property: all;
+            transition-duration: 200ms;
+            transition-timing-function: ease-in;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button1:hover {
+            box-shadow: rgba(99, 99, 99, 0.315) 0px 2px 8px 0px;
+            background-color: rgb(29, 29, 243);
+            transform: scale(1.1);
+        }
+
+        .button2:hover {
+            box-shadow: rgba(99, 99, 99, 0.315) 0px 2px 8px 0px;
+            background-color: rgb(48, 48, 48);
+            transform: scale(1.1);
+        }
+
+        .imagecontent {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* width: 40%; */
+        }
+
+        .imagecontent img {
+            /* align-self: center; */
+            width: 400px;
+            /* height: 400px; */
+            margin: 2rem auto;
+            border-radius: 20px;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+            animation: zoomIn 0.8s ease-out 1;
+        }
+
+        .openlogo img {
+            height: 30px;
+        }
+
+        .companies {
+
+            background-color: rgb(224, 224, 224);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem;
+            margin: 1rem;
+            border-radius: 10px;
+        }
+
+        .com {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: rgb(150, 150, 150);
+        }
+
+        .company .companyHeading {
+            /* background-color: gray; */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: rgb(97, 97, 97);
+            font-size: 1.1rem;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company {
+            width: 530px;
+            /* align-self: center; */
+            margin: auto;
+        }
+
+        .cardsSection {
+            width: 80%;
+            margin: 4.53rem auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* background-color: rgb(200, 200, 200); */
+        }
+
+        .cardsHeading {
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 70%;
+        }
+
+        .cardsHeading h2 {
+            font-size: 2rem;
+            margin: 0 0 1.3rem 0;
+        }
+
+        .cardsHeading p {
+            font-size: 1.1rem;
+            color: rgb(84, 84, 84);
+            font-weight: 500;
+            margin: 0 0 1.3rem 0;
+        }
+
+        .mainCards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            width: 60%;
+        }
+
+        .card {
+            /* border: 2px solid black; */
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            margin: 0.2rem;
+            padding: 1rem;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+            transition: all;
+            transition-duration: 300ms;
+            transition-timing-function: ease-in;
+            /* height: 100rem;
+            width: 100rem; */
+
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: rgba(0, 0, 0, 0.374) 0px 4px 12px;
+        }
+
+        .card1 {
+            background-color: rgb(31, 136, 255);
+        }
+
+        .card2 {
+            background-color: rgb(255, 91, 118);
+        }
+
+        .card3 {
+            background-color: rgb(255, 178, 36);
+        }
+
+        .card4 {
+            background-color: rgb(41, 197, 197);
+        }
+
+        .card5 {
+            background-color: rgb(20, 162, 20);
+        }
+
+        .card6 {
+            background-color: rgb(165, 44, 165);
+        }
+
+        #testimonial {
+            /* background-color: black; */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #testimonial h3 {
+            font-weight: 750;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .reviews {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .person {
+            border: 1px solid rgb(127, 127, 127);
+            border-radius: 10px;
+            margin: 1rem;
+            padding: 1rem;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+            width: 30%;
+            transition-property: all;
+            transition-duration: 300ms;
+            transition-timing-function: ease-in;
+
+        }
+
+        .person:hover {
+            transform: scale(1.07);
+            border: 2px solid rgb(65, 65, 250);
+            /* box-shadow: rgba(50, 50, 93, 0.79) 0px 2px 5px -1px, rgba(0, 0, 0, 0.867) 0px 1px 3px -1px; */
+            box-shadow: rgba(0, 0, 0, 0.374) 0px 4px 12px;
+        }
+
+        .personName {
+            font-weight: 750;
+            color: rgb(65, 65, 250);
+            margin: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .person img {
+            border: 3px solid rgb(65, 65, 250);
+            height: 100px;
+            border-radius: 100px;
+            margin: 1rem;
+        }
+
+        .review,
+        .personJob {
+            font-weight: 500;
+            color: rgb(82, 82, 82);
+        }
+
+        #newsletter {
+            width: 70%;
+            margin: 0rem auto 4rem auto;
+            background-color: rgb(230, 230, 230);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 10px;
+        }
+
+        #newsletter img {
+            /* width: 700px;
+            height: 320px; */
+            /* height: 20rem; */
+            width: 40%;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .newsText {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0rem 3rem;
+            padding: 1rem;
+            /* transform: scale(1.1); */
+        }
+
+        .newsText h3 {
+            font-size: 2.3rem;
+            font-weight: 750;
+            color: rgb(65, 65, 250);
+            margin: 1rem 0 0 0;
+        }
+
+        .newsText p {
+            font-weight: 650;
+            color: rgb(96, 96, 96);
+            margin-bottom: 1rem;
+        }
+
+        .inputSection p:hover {
+            transform: scale(1.1);
+            background-color: rgb(31, 31, 251);
+        }
+
+        .inputSection {
+            display: flex;
+            gap: 1rem;
+        }
+
+        #email {
+            height: 1.7rem;
+            border: 2px solid grey;
+            border-radius: 5px;
+        }
+
+        .inputSection p {
+            text-align: center;
+            background-color: rgb(65, 65, 250);
+            padding: 0.3rem 1rem;
+            color: white;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition-property: all;
+            transition-duration: 200ms;
+            transition-timing-function: ease-in;
+        }
+
+        .tandc {
+            font-size: 0.8rem;
+        }
+        #footer{
+            margin: 3% 0% 0% 0%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0 5rem;
+            background-color: rgb(236, 236, 236);
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        .mainFooter{
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 3px solid rgb(166, 166, 166);
+            padding-bottom: 1rem;
+            /* margin: 0rem 5rem; */
+            /* align-items: center; */
+        }
+        .credits{
+            display: flex;
+            flex-direction: column;
+            /* justify-self: start; */
+        }
+        .sponsers{
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            /* justify-content: center; */
+        }
+        .sponsers img{
+            width: 25px;
+            margin: 0.6rem;
+            align-self: flex-start;
+        }
+        .tables{
+            display: flex;
+            gap: 5rem;
+        }
+        .logof{
+            align-self: flex-start;
+            padding-top: 1rem;
+        }
+        #logon{
+            font-weight: 650;
+            color: rgb(66, 66, 66);
+
+        }
+        .tableHeading{
+            font-weight: 750;
+            margin-bottom: 1.5rem;
+        }
+        .table p{
+            margin-bottom: 1rem;
+        }
+        .copyright{
+            margin-top: 1.5rem;
+            /* margin-bottom: 1rem; */
+            color: rgb(67, 67, 67);
+        }
+
+
+        @media (max-width: 860px) {
+            .bookmarks {
+                display: none;
+            }
+
+            .contactus {
+                display: none;
+            }
+
+            .openlogo {
+                display: flex;
+            }
+
+            main .content {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .text1 {
+                text-align: center;
+            }
+
+            .text2,
+            .text3,
+            .buttons {
+                width: 90vw;
+                text-align: center;
+            }
+
+            .mainCards {
+                display: grid;
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .reviews {
+                flex-direction: column;
+            }
+
+            .person {
+                width: 60%;
+            }
+
+            #newsletter img {
+                /* width: 80%; */
+                /* flex-direction: column; */
+                /* text-align: center; */
+                display: none;
+            }
+            .mainFooter{
+                flex-direction: column;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <img src="./images/modern-journalist-logo-blue-pen-vector-5407956.jpg" alt="Logo">
+                <p>
+                    StudySync
+                </p>
+            </div>
+            <div class="bookmarks">
+                <ul>
+                    <li>Home</li>
+                    <li>Features</li>
+                    <li>Pricing</li>
+                    <li>Blog</li>
+                    <li>About us</li>
+                </ul>
+            </div>
+            <div class="contactus">
+                <p>Contact Us!</p>
+            </div>
+            <div class="openlogo">
+                <img src="./images/list.png" alt="image">
+            </div>
+        </nav>
+        <main>
+            <div class="content">
+                <div class="textContent">
+                    <div class="text1">
+                        Very proud to introduce!
+                    </div>
+                    <div class="text2">
+                        <h2>Seamless learning for Brighter Futures</h2>
+                    </div>
+                    <div class="text3">
+                        Our informative platform offers an Effortless and seamless approach to learning, empowering
+                        students of all ages to achieve brighter futures. Join us in an transformative journey to
+                        simplify education and unlock your full potential.
+                    </div>
+                    <div class="buttons">
+                        <div class="button1">Start now</div>
+                        <div class="button2">Take tour</div>
+                    </div>
+                </div>
+                <div class="imagecontent">
+                    <img src="./images/Gemini_Generated_Image_y0b0cry0b0cry0b0.jpg" alt="image goes here">
+                </div>
+            </div>
+            <div class="company">
+                <div class="companyHeading">
+                    <h2>Trusted by the Best</h3>
+                </div>
+                <div class="companies">
+                    <div class="com">
+                        <img src="./images/pngaaa.com-1216887.png" alt="" style="width: 20px;">
+                        <p>Google</p>
+                    </div>
+                    <div class="com">
+                        <img src="./images/linkedin-3-32.png" alt="" style="width: 23px;">
+                        <p>Linked In</p>
+                    </div>
+                    <div class="com">
+                        <img src="./images/os-windows-32.png" alt="" style="width: 25px;">
+                        <p>Windows</p>
+                    </div>
+                    <div class="com">
+                        <img src="./images/amazon-32.png" alt="" style="width: 32px;">
+                        <p>Amazon</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <section id="cards" style="background-color: rgb(234, 234, 234);">
+            <div class="cardsSection">
+                <div class="cardsHeading">
+                    <h2>Our Competitive Advantage</h2>
+                    <p>This is a section of a filter text, also known as placeholders text, it shares some
+                        characteristics of real written text but is random or otherwise generated.</p>
+                </div>
+                <div class="mainCards">
+                    <div class="card card1">
+                        <div class="cardLogo">
+                            <img src="./images/image.png" alt=""
+                                style="width: 40px; filter: brightness(0) invert(100%); margin: 0.5rem;">
+                        </div>
+                        <h3>Personalied Learning</h3>
+                        <p>Offers tailored learning experiences through AI and Machine learning to cater to indivisual
+                            students need.</p>
+                    </div>
+                    <div class="card card2">
+                        <div class="cardLogo">
+                            <img src="./images/sack-dollar.svg" alt=""
+                                style="width: 37px; filter: brightness(0) invert(100%); margin: 0.5rem;">
+                        </div>
+                        <h3>Affordibility</h3>
+                        <p>Provides high quality education at an affordable price point, making it accessible to a
+                            broder audience.</p>
+                    </div>
+                    <div class="card card3">
+                        <div class="cardLogo">
+                            <img src="./images/heart-partner-handshake.svg" alt=""
+                                style="width: 40px; filter: brightness(0) invert(100%); margin: 0.5rem;">
+                        </div>
+                        <h3>Industry Partnerships</h3>
+                        <p>Collaborate with well known companies and institues to offer accredited couses and
+                            certifications, adding credibility to your offerings.</p>
+                    </div>
+                    <div class="card card4">
+                        <div class="cardLogo">
+                            <img src="./images/user-robot.svg" alt=""
+                                style="width: 40px; filter: brightness(0) invert(100%); margin: 0.5rem;">
+                        </div>
+                        <h3>Innovative Technology</h3>
+                        <p>Utilize cutting-edge technology, such as augumented reality or virtual reality, to create
+                            immersive learning experiences.</p>
+                    </div>
+                    <div class="card card5">
+                        <div class="cardLogo">
+                            <img src="./images/phone-call.svg" alt=""
+                                style="width: 35px; filter: brightness(0) invert(100%); margin: 0.5rem;">
+                        </div>
+                        <h3>Responsive Support</h3>
+                        <p>Provide exceptional customer support and assistance to students and educators.</p>
+                    </div>
+                    <div class="card card6">
+                        <div class="cardLogo">
+                            <img src="./images/analytics-magnifying-glass.svg" alt=""
+                                style="width: 35px; filter: brightness(0) invert(100%); margin: 0.5rem;">
+                        </div>
+                        <h3>Analytics and Insights</h3>
+                        <p>Offers detailed progress tracking and analytics to help students and teachers moniter
+                            performance and make data-driven decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="testimonial">
+            <h3>What Others Say About Us?</h3>
+            <div class="reviews">
+                <div class="person">
+                    <div class="review">"StudySync revolutionized my classroom! engaging content and teacher resources
+                        making leraning enjoyable. Highly recommended for educators."</div>
+                    <img src="./images/360_F_383258331_D8imaEMl8Q3lf7EKU2Pi78Cn0R7KkW9o.jpg" alt="person1-image">
+                    <div class="personName">
+                        Sarah Jhonson
+                    </div>
+                    <div class="personJob">
+                        8th Grade English Teacher
+                    </div>
+
+                </div>
+                <div class="person">
+                    <div class="review">
+                        "StudySync transformed our familie's learning journey. Safe, interactive and progress tracking
+                        features are invaluable for parents."
+                    </div>
+                    <img src="./images/designer-working-3d-model_23-2149371896.jpg" alt="">
+                    <div class="personName">
+                        Mark Davis
+                    </div>
+                    <div class="personJob">
+                        Parent
+                    </div>
+                </div>
+                <div class="person">
+                    <div class="review">
+                        "StudySync, a ture game-changer! Flexible content, tailored assesment and excellent support.
+                        integral to our school district's success."
+                    </div>
+                    <img src="./images/istockphoto-1399565382-612x612.jpg" alt="">
+                    <div class="personName">
+                        Dr. James Carter
+                    </div>
+                    <div class="personJob">
+                        School Administrator
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="newsletter">
+            <img src="./images/elegant-gold-black-marble-texture-featuring-intricate-wavy-patterns-design-showcases-luxurious-sophisticated-369858857.jpg"
+                alt="">
+            <div class="newsText">
+                <h3>Get the Latest Updates</h3>
+                <p>Sign up for our newsletter</p>
+                <div class="inputSection">
+                    <input type="email" id="email" placeholder="E-mail">
+                    <p>Send</p>
+                </div>
+                <div class="tandc"><span>By signing up to our newsletter you agree to our </span>
+                    <a href="#">Terms and Services</a>
+                    <span> and </span>
+                    <a href="#">Privacy Policy</a>
+                </div>
+
+            </div>
+        </section>
+        <section id="footer">
+            <div class="mainFooter">
+                <div class="credits">
+                    <div class="logo logof">
+                        <img src="./images/modern-journalist-logo-blue-pen-vector-5407956.jpg" alt="Logo">
+                        <p>
+                            StudySync
+                        </p>
+                    </div>
+                    <p id="logon">Seamless Learning for Brighter Future.</p>
+                    <div class="sponsers">
+                        <img src="./images/amazon-32.png" alt="">
+                        <img src="./images/linkedin-3-32.png" alt="">
+                        <img src="./images/os-windows-32.png" alt="">
+                        <img src="./images/pngaaa.com-1216887.png" alt="">
+                    </div>
+                </div>
+                <div class="tables">
+                    <div class="table">
+                        <div class="tableHeading">
+                            Products
+                        </div>
+                        <p>Overview</p>
+                        <p>Pricing</p>
+                        <p>Solutions</p>
+                        <p>Customers</p>
+                    </div>
+                    <div class="table">
+                        <div class="tableHeading">
+                            Company
+                        </div>
+                        <p>About</p>
+                        <p>Investor Relations</p>
+                        <p>Jobs</p>
+                        <p>Press</p>
+                        <p>Blogs</p>
+                    </div>
+                    <div class="table">
+                        <div class="tableHeading">
+                            Support
+                        </div>
+                        <p>Contact</p>
+                        <p>Documantation</p>
+                        <p>Chat</p>
+                        <p>FAQ's</p>
+                    </div>
+                    <div class="table">
+                        <div class="tableHeading">
+                            Legal
+                        </div>
+                        <p>Terms of Service</p>
+                        <p>Privacy Policy</p>
+                        <p>Cookie Settings</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                2025 - Present StudySync, All rights reserved.
+            </div>
+        </section>
+
+
+    </div>
+</body>
+
+</html>
